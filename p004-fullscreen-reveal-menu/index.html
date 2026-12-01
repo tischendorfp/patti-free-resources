@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P004 — Fullscreen Reveal Menu</title>
+<link rel="stylesheet" href="style.css">
+<style>body { margin: 0; }</style>
+</head>
+<body>
+<div data-menu="true" class="p004-menu">
+    <div class="p004-menu_content">
+      <h1 class="p004-menu_heading">Fullscreen Menu</h1>
+      <div class="p004-menu_caption">Open it with click on the menu button.</div>
+    </div>
+    <div class="p004-menu_header"><button data-menu-toggle="true" type="button" aria-expanded="false" class="p004-menu_toggle">
+        <div data-menu-label="true" class="p004-menu_toggle-text">Menu</div>
+        <div aria-hidden="true" class="p004-menu_toggle-icon">
+          <div class="p004-menu_toggle-line"></div>
+          <div class="p004-menu_toggle-line is-bottom"></div>
+        </div>
+      </button></div>
+    <div data-menu-overlay="true" class="p004-menu_overlay">
+      <div class="p004-menu_inner">
+        <div class="p004-menu_intro">Explore</div>
+        <nav aria-label="Main navigation" class="p004-menu_nav">
+          <div class="p004-menu_link-wrap">
+            <a data-menu-link="true" href="#" class="p004-menu_link">
+              <div aria-hidden="true" class="p004-menu_link-number">01</div>
+              <div class="p004-menu_link-text">Home</div>
+            </a>
+          </div>
+          <div class="p004-menu_link-wrap">
+            <a data-menu-link="true" href="#" class="p004-menu_link">
+              <div aria-hidden="true" class="p004-menu_link-number">02</div>
+              <div class="p004-menu_link-text">Work</div>
+            </a>
+          </div>
+          <div class="p004-menu_link-wrap">
+            <a data-menu-link="true" href="#" class="p004-menu_link">
+              <div aria-hidden="true" class="p004-menu_link-number">03</div>
+              <div class="p004-menu_link-text">About</div>
+            </a>
+          </div>
+          <div class="p004-menu_link-wrap">
+            <a data-menu-link="true" href="#" class="p004-menu_link">
+              <div aria-hidden="true" class="p004-menu_link-number">04</div>
+              <div class="p004-menu_link-text">Contact</div>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p004-menu_footer">
+        <div class="p004-menu_footer-text">Available for projects</div>
+        <div class="p004-menu_footer-text">Based in Germany</div>
+      </div>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
