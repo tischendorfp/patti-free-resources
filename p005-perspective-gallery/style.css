@@ -1,0 +1,172 @@
+/* Scoped Webflow base styles */
+.p005-gallery, .p005-gallery * { box-sizing: border-box; }
+.p005-gallery_image { max-width: 100%; vertical-align: middle; border: 0; }
+
+/* Designer layout and appearance */
+.p005-gallery {
+  background-color: #04111c;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.p005-gallery_scene {
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow: visible;
+}
+
+.p005-gallery_list {
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  display: flex;
+  position: relative;
+}
+
+.p005-gallery_item {
+  aspect-ratio: 2 / 3;
+  flex: none;
+  width: 18rem;
+  position: relative;
+  overflow: visible;
+}
+
+.p005-gallery_image {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media screen and (max-width: 991px) {
+  .p005-gallery_scene {
+    padding: 6rem 0;
+  }
+
+  .p005-gallery_list {
+    flex: none;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .p005-gallery_item {
+    width: 14rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .p005-gallery_list {
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-right: 1rem;
+  }
+
+  .p005-gallery_item {
+    width: 12rem;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .p005-gallery_item {
+    width: 10rem;
+  }
+}
+
+
+
+/* Original interaction styles */
+
+  /* Gallery settings */
+  .p005-gallery {
+    --gallery-angle: 10deg;
+    --gallery-overlap: -7rem;
+  }
+  /* Layout */
+  .p005-gallery_list {
+    transform: rotateZ(var(--gallery-angle));
+  }
+  .p005-gallery_item {
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+  }
+  .p005-gallery_item + .p005-gallery_item {
+    margin-left: var(--gallery-overlap);
+  }
+  /* Image perspective */
+  .p005-gallery_image {
+    --image-lift: 0rem;
+    --image-depth: 0px;
+    --image-rotation: -30deg;
+    --image-skew: -16deg;
+    transform: perspective(2000px) translateY(var(--image-lift)) translateZ(var(--image-depth)) rotateZ(calc(-1 * var(--gallery-angle))) rotateY(var(--image-rotation)) skewY(var(--image-skew));
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.4s ease;
+    pointer-events: none;
+  }
+  /* Active and keyboard states */
+  .p005-gallery_item:is(.is-active, :focus-visible) {
+    z-index: 2;
+  }
+  .p005-gallery_item:is(.is-active, :focus-visible) .p005-gallery_image {
+    --image-lift: -2rem;
+    --image-depth: 100px;
+    --image-rotation: 0deg;
+    --image-skew: 0deg;
+  }
+  .p005-gallery_list:has(.p005-gallery_item:is(.is-active, :focus-visible)) .p005-gallery_item:not(.is-active, :focus-visible) .p005-gallery_image {
+    filter: brightness(0.6);
+  }
+  /* Hover interaction */
+  @media (hover: hover) and (pointer: fine) {
+    .p005-gallery_item:hover {
+      z-index: 3;
+    }
+    .p005-gallery_item:hover .p005-gallery_image {
+      --image-lift: -2rem;
+      --image-depth: 100px;
+      --image-rotation: 0deg;
+      --image-skew: 0deg;
+      filter: brightness(1);
+    }
+    .p005-gallery_list:has(.p005-gallery_item:hover) .p005-gallery_item:not(:hover) .p005-gallery_image {
+      filter: brightness(0.6);
+    }
+  }
+  /* Keyboard focus indicator */
+  .p005-gallery_item:focus-visible {
+    outline: none;
+  }
+  .p005-gallery_item:focus-visible .p005-gallery_image {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+  /* Responsive scaling */
+  @media screen and (max-width: 991px) {
+    .p005-gallery {
+      --gallery-count: 6;
+      --gallery-card-width: min(16rem, calc(88vw / (1 + (var(--gallery-count) - 1) * 0.5652)));
+      --gallery-overlap: calc(var(--gallery-card-width) * -0.4348);
+    }
+    .p005-gallery_item {
+      width: var(--gallery-card-width);
+    }
+  }
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .p005-gallery_image {
+      transition: none;
+    }
+  }
